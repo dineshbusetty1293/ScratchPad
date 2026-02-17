@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans
+     xmlns="http://www.springframework.org/schema/beans"
+     xmlns:beans="http://www.springframework.org/schema/beans"
+     xmlns:atom="http://www.w3.org/2005/Atom"
+     xmlns:cc="http://www.capeclear.com/assembly/10"
+     xmlns:cloud="urn:com.workday/esb/cloud/10.0"
+     xmlns:env="http://schemas.xmlsoap.org/soap/envelope/"
+     xmlns:pi="urn:com.workday/picof"
+     xmlns:wd="urn:com.workday/bsvc"
+     xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+ 
+	<cc:assembly id="WorkdayAssembly" version="2025.21">
+        <cc:workday-in id="StartHere" routes-to="GetEventDocuments">
+            <cc:integration-system name="ScratchPad">
+        <cloud:data-initialization-service name="Test_DIS"/>
+      </cc:integration-system>
+        </cc:workday-in>
+        <cc:local-out id="Log_Err_On_Getting_Sequence_Value" endpoint="vm://wcc/PutIntegrationMessage">
+            <cc:set name="is.message.severity" value="'ERROR'"/>
+            <cc:set name="is.message.summary" value="&quot;Error occur on getting the next value for the sequence generator '&quot; + props['gsv.sequence.ref.id'] + &quot;'&quot;"/>
+            <cc:set name="is.message.detail" value="context.getErrorMessage()"/>
+        </cc:local-out>
+        <cc:async-mediation id="Read_Sequence_Next_Value">
+            <cc:steps>
+                <cc:eval id="Read"><cc:expression>props['gsv.sequence.next.value'] = parts[0].xpath(&quot;env:Envelope/env:Body/wd:Increment_Sequence_Generator_Response/wd:Sequenced_Value&quot;)</cc:expression></cc:eval>
+            </cc:steps>
+        </cc:async-mediation>
+        <cc:workday-out-soap id="Increment_Sequence_WS_Call" routes-response-to="Read_Sequence_Next_Value" application="Integrations" replace-with-soap-fault="false" version="v24.2"/>
+        <cc:async-mediation id="Prepare_Sequence_WS_Request" routes-to="Increment_Sequence_WS_Call" handle-downstream-errors="true">
+            <cc:steps>
+                <cc:write id="WriteWSRequest">
+                    <cc:message>
+                        <cc:text>&lt;env:Envelope xmlns:env=&quot;http://schemas.xmlsoap.org/soap/envelope/&quot; xmlns:wd=&quot;urn:com.workday/bsvc&quot;>&#xD;
+   &lt;env:Header/>&#xD;
+   &lt;env:Body>&#xD;
+      &lt;wd:Increment_Sequence_Generator_Request>&#xD;
+         &lt;wd:Sequence_Generator_Reference>&#xD;
+            &lt;wd:ID wd:type=&quot;@{props['gsv.sequence.ref.id.type']}&quot;>@{props['gsv.sequence.ref.id']}&lt;/wd:ID>&#xD;
+         &lt;/wd:Sequence_Generator_Reference>&#xD;
+      &lt;/wd:Increment_Sequence_Generator_Request>&#xD;
+   &lt;/env:Body>&#xD;
+&lt;/env:Envelope></cc:text>
+                    </cc:message>
+                </cc:write>
+            </cc:steps>
+            <cc:send-error id="SendError" routes-to="Log_Err_On_Getting_Sequence_Value"/>
+        </cc:async-mediation>
+        <cc:local-in id="Get_Sequenced_Value" routes-to="Prepare_Sequence_WS_Request"><cc:parameter name="gsv.sequence.ref.id" required="true" type="string"/><cc:parameter default="'Sequence_Generator_ID'" name="gsv.sequence.ref.id.type" required="true" type="string"/><cc:out-parameter name="gsv.sequence.next.value"/></cc:local-in>
+        <cc:async-mediation id="AsyncMediation">
+            <cc:steps>
+                <cc:xslt-plus id="XsltPlus" url="DIS.xsl"/>
+                <cc:store id="Store" input="message" expiresIn="P180D" title="DISOutput.xml"/>
+            </cc:steps>
+        </cc:async-mediation>
+        <cc:local-out id="GetEventDocuments" routes-response-to="AsyncMediation" endpoint="vm://wcc/GetEventDocuments"><cc:set name="ie.event.wid" value="lp.isSet() ? lp.getIntegrationEventWID() : null"/></cc:local-out>
+	</cc:assembly>
+
+</beans>

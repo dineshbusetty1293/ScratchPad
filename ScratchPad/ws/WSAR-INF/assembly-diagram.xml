@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wdnm:Diagram xmlns:wdnm="http://workday.com/studio/editors/notation">
+  <element href="assembly.xml#WorkdayAssembly"/>
+  <visualProperties x="30" y="242">
+    <element href="assembly.xml#StartHere"/>
+  </visualProperties>
+  <visualProperties x="1107" y="573">
+    <element href="assembly.xml#Prepare_Sequence_WS_Request"/>
+  </visualProperties>
+  <visualProperties x="778" y="622">
+    <element href="assembly.xml#Get_Sequenced_Value"/>
+  </visualProperties>
+  <visualProperties x="1473" y="602">
+    <element href="assembly.xml#Increment_Sequence_WS_Call"/>
+  </visualProperties>
+  <visualProperties x="1848" y="593">
+    <element href="assembly.xml#Read_Sequence_Next_Value"/>
+  </visualProperties>
+  <visualProperties x="1473" y="722">
+    <element href="assembly.xml#Log_Err_On_Getting_Sequence_Value"/>
+  </visualProperties>
+  <visualProperties x="137" y="86">
+    <element href="assembly.xml#AsyncMediation"/>
+  </visualProperties>
+  <visualProperties x="155" y="57">
+    <element href="assembly.xml#GetEventDocuments"/>
+  </visualProperties>
+  <decorations x="812" y="472" width="428" height="158" type="NOTE" text="The call 'PutIntegrationMessage' logs any errors that occur on transforming the individual report record. If PutIntegrationMessage is called more than 500 times, all further integration messages will be logged to a log file&#xD;&#xA;&#xD;&#xA;Feel free to replace this PutIntegrationMessage call with more proper mediation to handle the errors related to the process of getting the sequence value."/>
+  <decorations x="40" y="40" width="1539" height="8" bgColor="1" fgColor="1" text="Text"/>
+  <decorations x="57" y="81" width="466" height="52" font="Arial|20|3" fontColor="1" type="TEXT" text="Get Next Sequenced Value"/>
+  <decorations x="40" y="679" width="1539" height="8" bgColor="1" fgColor="1" text="Text"/>
+  <decorations x="1508" y="842" width="428" height="158" type="NOTE" text="The call 'PutIntegrationMessage' logs any errors that occur on transforming the individual report record. If PutIntegrationMessage is called more than 500 times, all further integration messages will be logged to a log file&#xD;&#xA;&#xD;&#xA;Feel free to replace this PutIntegrationMessage call with more proper mediation to handle the errors related to the process of getting the sequence value."/>
+  <decorations x="736" y="410" width="1539" height="8" bgColor="1" fgColor="1" text="Text"/>
+  <decorations x="753" y="451" width="466" height="52" font="Arial|20|3" fontColor="1" type="TEXT" text="Get Next Sequenced Value"/>
+  <decorations x="736" y="1049" width="1539" height="8" bgColor="1" fgColor="1" text="Text"/>
+  <decorations x="1406" y="614" width="428" height="158" type="NOTE" text="The call 'PutIntegrationMessage' logs any errors that occur on transforming the individual report record. If PutIntegrationMessage is called more than 500 times, all further integration messages will be logged to a log file&#xD;&#xA;&#xD;&#xA;Feel free to replace this PutIntegrationMessage call with more proper mediation to handle the errors related to the process of getting the sequence value."/>
+  <decorations x="634" y="182" width="1539" height="8" bgColor="1" fgColor="1" text="Text"/>
+  <decorations x="651" y="223" width="466" height="52" font="Arial|20|3" fontColor="1" type="TEXT" text="Get Next Sequenced Value"/>
+  <decorations x="634" y="821" width="1539" height="8" bgColor="1" fgColor="1" text="Text"/>
+  <connections type="routesTo" targetAnchorX="0.0" targetAnchorY="0.5275590551181102">
+    <source href="assembly.xml#Get_Sequenced_Value"/>
+    <target href="assembly.xml#Prepare_Sequence_WS_Request"/>
+  </connections>
+  <connections type="routesTo" sourceAnchorX="0.9924242424242424" sourceAnchorY="0.3333333333333333" targetAnchorX="0.015267175572519083" targetAnchorY="0.35135135135135137">
+    <source href="assembly.xml#Prepare_Sequence_WS_Request"/>
+    <target href="assembly.xml#Increment_Sequence_WS_Call"/>
+  </connections>
+  <connections type="routesResponseTo" sourceAnchorX="0.9847328244274809" sourceAnchorY="0.32432432432432434" targetAnchorX="0.11255411255411256" targetAnchorY="0.21875">
+    <source href="assembly.xml#Increment_Sequence_WS_Call"/>
+    <target href="assembly.xml#Read_Sequence_Next_Value"/>
+  </connections>
+  <connections type="routesTo" sourceAnchorX="0.7509727626459144" sourceAnchorY="1.0" targetAnchorX="0.14935064935064934" targetAnchorY="0.1891891891891892">
+    <source href="assembly.xml#//@beans/@mixed.1/@mixed.9/@mixed.3"/>
+    <target href="assembly.xml#Log_Err_On_Getting_Sequence_Value"/>
+  </connections>
+  <connections target="//@decorations.4" type="Notation" sourceAnchorX="0.22077922077922077" sourceAnchorY="1.0" targetAnchorX="0.21728971962616822" targetAnchorY="0.0759493670886076">
+    <source href="assembly.xml#Log_Err_On_Getting_Sequence_Value"/>
+  </connections>
+  <connections type="routesTo" sourceAnchorX="0.8151260504201681" sourceAnchorY="1.0" targetAnchorX="0.19689119170984457" targetAnchorY="0.4864864864864865">
+    <source href="assembly.xml#StartHere"/>
+    <target href="assembly.xml#GetEventDocuments"/>
+  </connections>
+  <connections type="routesResponseTo" sourceAnchorX="0.6411764705882353" sourceAnchorY="1.0" targetAnchorX="0.11731843575418995" targetAnchorY="0.20212765957446807">
+    <source href="assembly.xml#GetEventDocuments"/>
+    <target href="assembly.xml#AsyncMediation"/>
+  </connections>
+  <swimlanes x="24" y="-8" name="">
+    <elements href="assembly.xml#StartHere"/>
+    <elements href="assembly.xml#GetEventDocuments"/>
+    <elements href="assembly.xml#AsyncMediation"/>
+  </swimlanes>
+</wdnm:Diagram>
